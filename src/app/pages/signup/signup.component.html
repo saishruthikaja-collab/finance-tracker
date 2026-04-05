@@ -1,0 +1,28 @@
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-icon">💰</div>
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">Start managing your finances</p>
+        
+        <form (ngSubmit)="onSubmit()">
+            <div class="input-field">
+                <input type="email" [(ngModel)]="email" name="email" placeholder=" " required>
+                <label>Email Address</label>
+            </div>
+            
+            <div class="input-field">
+                <input type="password" [(ngModel)]="password" name="password" placeholder=" " required>
+                <label>Password</label>
+            </div>
+            
+            <div class="input-field">
+                <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" placeholder=" " required>
+                <label>Confirm Password</label>
+            </div>
+            
+            <button type="submit">Create Account</button>
+        </form>
+        
+        <p class="auth-link">Already have an account? <a routerLink="/login">Sign In</a></p>
+    </div>
+</div>
