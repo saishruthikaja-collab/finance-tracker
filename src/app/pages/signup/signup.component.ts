@@ -11,14 +11,19 @@ export class SignupComponent {
   email = '';
   password = '';
   confirmPassword = '';
+  loading = false;
+  errorMessage = '';
 
   constructor(private authService: AuthService, private router: Router) {}
 
   onSubmit() {
     if (this.password !== this.confirmPassword) {
-      alert('Passwords do not match');
+      this.errorMessage = 'Passwords do not match';
       return;
     }
+
+    this.loading = true;
+    this.errorMessage = '';
 
     this.authService.signup({ 
       email: this.email, 
@@ -30,7 +35,14 @@ export class SignupComponent {
         localStorage.setItem('email', res.email);
         this.router.navigate(['/dashboard']);
       },
-      error: (err) => alert('Signup failed: ' + err.error.message)
+      error: (err) => {
+        this.errorMessage = err.error?.message || 'Signup failed. Please try again.';
+        this.loading = false;
+      }
     });
+  }
+
+  socialLogin(provider: string) {
+    alert(`Sign up with ${provider} will be implemented soon!`);
   }
 }

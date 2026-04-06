@@ -1,28 +1,63 @@
-<div class="auth-wrapper">
+<div class="auth-container">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+    
     <div class="auth-card">
-        <div class="auth-icon">💰</div>
-        <h2>Create Account</h2>
-        <p class="auth-subtitle">Start managing your finances</p>
+        <div class="auth-header">
+            <div class="logo">💰</div>
+            <h1>Create Account</h1>
+            <p>Join Finance Tracker today</p>
+        </div>
         
         <form (ngSubmit)="onSubmit()">
-            <div class="input-field">
-                <input type="email" [(ngModel)]="email" name="email" placeholder=" " required>
+            <div class="input-group">
+                <input type="email" [(ngModel)]="email" name="email" required>
                 <label>Email Address</label>
+                <span class="input-icon">📧</span>
             </div>
             
-            <div class="input-field">
-                <input type="password" [(ngModel)]="password" name="password" placeholder=" " required>
+            <div class="input-group">
+                <input type="password" [(ngModel)]="password" name="password" required>
                 <label>Password</label>
+                <span class="input-icon">🔒</span>
             </div>
             
-            <div class="input-field">
-                <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" placeholder=" " required>
+            <div class="input-group">
+                <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" required>
                 <label>Confirm Password</label>
+                <span class="input-icon">✓</span>
             </div>
             
-            <button type="submit">Create Account</button>
+            <button type="submit" [disabled]="loading" class="signin-btn">
+                <span *ngIf="!loading">Sign Up</span>
+                <span *ngIf="loading" class="spinner"></span>
+            </button>
         </form>
         
-        <p class="auth-link">Already have an account? <a routerLink="/login">Sign In</a></p>
+        <div class="divider">
+            <span>OR</span>
+        </div>
+        
+        <div class="social-login">
+            <button class="social-btn google" (click)="socialLogin('google')">
+                <span>G</span> Google
+            </button>
+            <button class="social-btn facebook" (click)="socialLogin('facebook')">
+                <span>f</span> Facebook
+            </button>
+            <button class="social-btn apple" (click)="socialLogin('apple')">
+                <span></span> Apple
+            </button>
+        </div>
+        
+        <p class="signup-link">
+            Already have an account? <a routerLink="/login">Sign In</a>
+        </p>
     </div>
 </div>
