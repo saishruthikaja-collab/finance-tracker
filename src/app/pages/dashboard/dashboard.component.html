@@ -5,8 +5,8 @@
             <h2>💰 Finance Tracker</h2>
         </div>
         <nav class="nav-menu">
-            <button class="nav-item" [class.active]="activeTab === 'dashboard'" (click)="activeTab = 'dashboard'">
-                📊 Dashboard
+            <button class="nav-item" [class.active]="activeTab === 'overview'" (click)="activeTab = 'overview'">
+                📊 Overview
             </button>
             <button class="nav-item" [class.active]="activeTab === 'transactions'" (click)="activeTab = 'transactions'">
                 💸 Transactions
@@ -33,10 +33,16 @@
     <!-- Main Content -->
     <div class="main-content">
         
-        <!-- Dashboard Tab -->
-        <div *ngIf="activeTab === 'dashboard'">
-            <h1>Welcome back, {{ userName || email.split('@')[0] }}!</h1>
+        <!-- ==================== OVERVIEW TAB ==================== -->
+        <div *ngIf="activeTab === 'overview'">
+            <div class="transactions-header">
+                <h1>Welcome back, {{ userName || email.split('@')[0] }}!</h1>
+                <div class="stats-badge">
+                    <span>Dashboard</span>
+                </div>
+            </div>
             
+            <!-- Stats Grid -->
             <div class="stats-grid">
                 <div class="stat-card">
                     <h3>Total Income</h3>
@@ -51,8 +57,10 @@
                     <p class="amount">${{ (totalIncome - totalExpense).toLocaleString() }}</p>
                 </div>
             </div>
-
+            
+            <!-- Dashboard Features -->
             <div class="dashboard-features">
+                <!-- Recent Transactions -->
                 <div class="feature-card">
                     <h3>📋 Recent Transactions</h3>
                     <div class="recent-list">
@@ -69,6 +77,7 @@
                     </div>
                 </div>
 
+                <!-- Top Spending Category -->
                 <div class="feature-card">
                     <h3>🔥 Top Spending Category</h3>
                     <div class="top-category">
@@ -81,6 +90,7 @@
                     <p class="category-info">{{ topCategory.percentage.toFixed(1) }}% of total expenses</p>
                 </div>
 
+                <!-- Budget Status -->
                 <div class="feature-card">
                     <h3>📊 Budget Status</h3>
                     <div class="budget-stats">
@@ -102,10 +112,16 @@
             </div>
         </div>
 
-        <!-- Transactions Tab -->
+        <!-- ==================== TRANSACTIONS TAB ==================== -->
         <div *ngIf="activeTab === 'transactions'">
-            <h2>💸 Transactions</h2>
+            <div class="transactions-header">
+                <h2>💸 Transactions</h2>
+                <div class="stats-badge">
+                    <span>{{ transactions.length }} total</span>
+                </div>
+            </div>
             
+            <!-- Filter Bar -->
             <div class="filter-bar">
                 <input type="text" [(ngModel)]="searchText" placeholder="🔍 Search by category or description..." class="search-input">
                 <select [(ngModel)]="filterType" class="filter-select">
@@ -116,154 +132,463 @@
                 <button (click)="clearFilters()" class="clear-btn">Clear</button>
             </div>
             
-            <div class="add-form">
-                <select [(ngModel)]="newTransaction.type">
-                    <option value="income">Income</option>
-                    <option value="expense">Expense</option>
-                </select>
-                <input type="number" [(ngModel)]="newTransaction.amount" placeholder="Amount">
-                <select [(ngModel)]="newTransaction.category">
-                    <option value="" disabled selected>Select Category</option>
-                    <option *ngFor="let cat of allCategories" [value]="cat">{{ cat }}</option>
-                </select>
-                <input type="text" [(ngModel)]="newTransaction.description" placeholder="Description">
-                <input type="date" [(ngModel)]="newTransaction.date">
-                <button (click)="addTransaction()">Add Transaction</button>
-                <button (click)="exportToPDF()" style="background: #ff4757;">📄 Export PDF</button>
+            <!-- Add Transaction Card -->
+            <div class="add-transaction-card">
+                <div class="form-header">
+                    <span class="form-icon">➕</span>
+                    <span>Add New Transaction</span>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select [(ngModel)]="newTransaction.type" class="modern-input">
+                            <option value="expense">💳 Expense</option>
+                            <option value="income">💰 Income</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" [(ngModel)]="newTransaction.amount" placeholder="$0.00" class="modern-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select [(ngModel)]="newTransaction.category" class="modern-input">
+                            <option *ngFor="let cat of allCategories" [value]="cat">{{ cat }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" [(ngModel)]="newTransaction.description" placeholder="Description" class="modern-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" [(ngModel)]="newTransaction.date" class="modern-input">
+                    </div>
+                    <div class="form-group">
+                        <button class="add-btn" (click)="addTransaction()">
+                            <span>+</span> Add Transaction
+                        </button>
+                    </div>
+                </div>
             </div>
             
-            <div class="transaction-list">
-                <div *ngFor="let t of filteredTransactions; let i = index" class="transaction-item">
-                    <div class="transaction-info">
-                        <div class="transaction-category">{{ t.category }}</div>
-                        <div class="transaction-desc" *ngIf="t.description">{{ t.description }}</div>
-                        <div class="transaction-date">{{ t.date }}</div>
+            <!-- Transaction Cards -->
+            <div class="transactions-container">
+                <div *ngFor="let t of filteredTransactions; let i = index" class="transaction-card" [class.income-card]="t.type === 'income'" [class.expense-card]="t.type === 'expense'">
+                    <div class="card-gradient"></div>
+                    <div class="card-content">
+                        <div class="card-left">
+                            <div class="icon-circle" [class.income-circle]="t.type === 'income'" [class.expense-circle]="t.type === 'expense'">
+                                {{ t.type === 'income' ? '💰' : '💸' }}
+                            </div>
+                            <div class="card-info">
+                                <div class="card-category">{{ t.category }}</div>
+                                <div class="card-description">{{ t.description || 'No description' }}</div>
+                                <div class="card-date">
+                                    <span class="date-icon">📅</span>
+                                    {{ t.date }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-right">
+                            <div class="card-amount" [class.income-amount]="t.type === 'income'" [class.expense-amount]="t.type === 'expense'">
+                                <span class="currency">$</span>{{ t.amount.toLocaleString() }}
+                            </div>
+                            <button class="card-delete" (click)="deleteTransaction(i)" title="Delete">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
-                    <div class="transaction-amount" [class.income]="t.type === 'income'" [class.expense]="t.type === 'expense'">
-                        {{ t.type === 'income' ? '+' : '-' }}${{ t.amount.toLocaleString() }}
-                    </div>
-                    <button class="delete-btn" (click)="deleteTransaction(i)">🗑️ Delete</button>
                 </div>
-                <div *ngIf="filteredTransactions.length === 0" class="no-data">
-                    No transactions found
+                <div *ngIf="filteredTransactions.length === 0" class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <p>No transactions yet</p>
+                    <span>Add your first transaction to get started</span>
                 </div>
             </div>
         </div>
 
-        <!-- Budget Tab -->
+        <!-- ==================== BUDGET TAB ==================== -->
         <div *ngIf="activeTab === 'budget'">
-            <h2>🎯 Budget Planning</h2>
-            <div class="add-form">
-                <select [(ngModel)]="newBudget.category">
-                    <option *ngFor="let cat of budgetCategories" [value]="cat">{{ cat }}</option>
-                </select>
-                <input type="number" [(ngModel)]="newBudget.amount" placeholder="Budget Amount">
-                <button (click)="addBudget()">Add Budget</button>
+            <div class="transactions-header">
+                <h2>🎯 Budget Planning</h2>
+                <div class="stats-badge">
+                    <span>{{ budgets.length }} categories</span>
+                </div>
             </div>
-            <div class="budget-list">
-                <div *ngFor="let b of budgets; let i = index" class="budget-item">
-                    <div class="budget-info">
-                        <span class="category">{{ b.category }}</span>
-                        <span class="amount">Budget: ${{ b.amount.toLocaleString() }}</span>
-                        <span class="spent">Spent: ${{ b.spent.toLocaleString() }}</span>
-                        <span class="remaining">Remaining: ${{ (b.amount - b.spent).toLocaleString() }}</span>
+            
+            <!-- Add Budget Card -->
+            <div class="add-transaction-card">
+                <div class="form-header">
+                    <span class="form-icon">➕</span>
+                    <span>Set New Budget</span>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select [(ngModel)]="newBudget.category" class="modern-input">
+                            <option *ngFor="let cat of budgetCategories" [value]="cat">{{ cat }}</option>
+                        </select>
                     </div>
-                    <div class="progress-bar">
-                        <div class="progress" [style.width.%]="(b.spent / b.amount) * 100"></div>
+                    <div class="form-group">
+                        <label>Monthly Limit</label>
+                        <input type="number" [(ngModel)]="newBudget.amount" placeholder="$0" class="modern-input">
                     </div>
-                    <button class="delete-btn" (click)="deleteBudget(i)">🗑️ Delete</button>
+                    <div class="form-group">
+                        <button class="add-btn" (click)="addBudget()">
+                            <span>+</span> Set Budget
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Budget Cards -->
+            <div class="transactions-container">
+                <div *ngFor="let b of budgets; let i = index" class="budget-card" [class.warning-card]="(b.spent || 0) > b.amount * 0.8" [class.danger-card]="(b.spent || 0) > b.amount">
+                    <div class="card-gradient"></div>
+                    <div class="card-content">
+                        <div class="card-left">
+                            <div class="icon-circle budget-icon">
+                                📊
+                            </div>
+                            <div class="card-info">
+                                <div class="card-category">{{ b.category }}</div>
+                                <div class="card-description">Monthly budget limit</div>
+                            </div>
+                        </div>
+                        <div class="card-right">
+                            <div class="budget-stats">
+                                <div class="budget-limit">${{ b.amount.toLocaleString() }}</div>
+                                <div class="budget-spent">Spent: ${{ (b.spent || 0).toLocaleString() }}</div>
+                                <div class="budget-remaining" [class.negative]="(b.spent || 0) > b.amount">
+                                    Remaining: ${{ (b.amount - (b.spent || 0)).toLocaleString() }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="budget-progress">
+                        <div class="progress-bar-budget">
+                            <div class="progress-fill-budget" [style.width.%]="((b.spent || 0) / b.amount) * 100"></div>
+                        </div>
+                        <div class="progress-percentage">{{ ((b.spent || 0) / b.amount * 100).toFixed(1) }}% used</div>
+                    </div>
+                    <button class="card-delete budget-delete" (click)="deleteBudget(i)" title="Delete">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                    </button>
+                </div>
+                <div *ngIf="budgets.length === 0" class="empty-state">
+                    <div class="empty-icon">🎯</div>
+                    <p>No budgets set yet</p>
+                    <span>Set a budget to track your spending</span>
                 </div>
             </div>
         </div>
 
-        <!-- Savings Tab -->
+        <!-- ==================== SAVINGS TAB ==================== -->
         <div *ngIf="activeTab === 'savings'">
-            <h2>💰 Savings Goals</h2>
-            <div class="add-form">
-                <input type="text" [(ngModel)]="newSavings.name" placeholder="Goal Name">
-                <input type="number" [(ngModel)]="newSavings.targetAmount" placeholder="Target Amount">
-                <button (click)="addSavings()">Add Goal</button>
+            <div class="transactions-header">
+                <h2>💰 Savings Goals</h2>
+                <div class="stats-badge">
+                    <span>{{ savings.length }} goals</span>
+                </div>
             </div>
-            <div class="savings-list">
-                <div *ngFor="let s of savings; let i = index" class="savings-item">
-                    <div class="savings-info">
-                        <span class="name">{{ s.name }}</span>
-                        <span class="target">Target: ${{ s.targetAmount.toLocaleString() }}</span>
-                        <span class="current">Saved: ${{ s.currentAmount.toLocaleString() }}</span>
-                        <span class="remaining">Remaining: ${{ (s.targetAmount - s.currentAmount).toLocaleString() }}</span>
+            
+            <!-- Add Savings Card -->
+            <!-- Add Savings Card -->
+<div class="add-transaction-card">
+    <div class="form-header">
+        <span class="form-icon">➕</span>
+        <span>Create New Savings Goal</span>
+    </div>
+    <div class="form-grid">
+        <div class="form-group">
+            <label>Goal Name</label>
+            <input type="text" [(ngModel)]="newSavings.name" placeholder="e.g., Vacation Fund" class="modern-input">
+        </div>
+        <div class="form-group">
+            <label>Target Amount ($)</label>
+            <input type="number" [(ngModel)]="newSavings.targetAmount" placeholder="0" class="modern-input">
+        </div>
+        <div class="form-group">
+            <label>Current Amount ($)</label>
+            <input type="number" [(ngModel)]="newSavings.currentAmount" placeholder="0" class="modern-input">
+        </div>
+        <div class="form-group">
+            <label>Target Date</label>
+            <input type="date" [(ngModel)]="newSavings.targetDate" class="modern-input">
+        </div>
+        <div class="form-group">
+            <button class="add-btn" (click)="addSavings()">
+                <span>+</span> Create Goal
+            </button>
+        </div>
+    </div>
+</div>
+            <!-- Savings Cards -->
+            <div class="transactions-container">
+                <div *ngFor="let s of savings; let i = index" class="savings-card">
+                    <div class="card-gradient"></div>
+                    <div class="card-content">
+                        <div class="card-left">
+                            <div class="icon-circle savings-icon">
+                                🎯
+                            </div>
+                            <div class="card-info">
+                                <div class="card-category">{{ s.name }}</div>
+                                <div class="card-description">Target date: {{ s.targetDate | date:'MMM dd, yyyy' }}</div>
+                            </div>
+                        </div>
+                        <div class="card-right">
+                            <div class="savings-stats">
+                                <div class="savings-target">Goal: ${{ s.targetAmount.toLocaleString() }}</div>
+                                <div class="savings-current">Saved: ${{ s.currentAmount.toLocaleString() }}</div>
+                                <div class="savings-remaining">Remaining: ${{ (s.targetAmount - s.currentAmount).toLocaleString() }}</div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="progress-bar">
-                        <div class="progress" [style.width.%]="(s.currentAmount / s.targetAmount) * 100"></div>
+                    <div class="savings-progress">
+                        <div class="progress-bar-savings">
+                            <div class="progress-fill-savings" [style.width.%]="(s.currentAmount / s.targetAmount) * 100"></div>
+                        </div>
+                        <div class="progress-percentage">{{ (s.currentAmount / s.targetAmount * 100).toFixed(1) }}% completed</div>
                     </div>
-                    <button class="add-money" (click)="addToSavings(i)">+ Add Money</button>
-                    <button class="delete-btn" (click)="deleteSavings(i)">🗑️ Delete</button>
+                    <div class="savings-actions">
+                        <button class="add-money-btn" (click)="addToSavings(s.id, i)">+ Add Money</button>
+                        <button class="card-delete" (click)="deleteSavings(i)" title="Delete">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div *ngIf="savings.length === 0" class="empty-state">
+                    <div class="empty-icon">💰</div>
+                    <p>No savings goals yet</p>
+                    <span>Create a goal to start saving</span>
                 </div>
             </div>
         </div>
 
-        <!-- Forum Tab -->
+        <!-- ==================== FORUM TAB ==================== -->
         <div *ngIf="activeTab === 'forum'">
-            <h2>💬 Community Forum</h2>
-            <div class="add-post">
-                <input type="text" [(ngModel)]="newPost.title" placeholder="Post Title">
-                <textarea [(ngModel)]="newPost.content" placeholder="Write your financial tip or question..."></textarea>
-                <button (click)="addForumPost()">📝 Post</button>
+            <div class="transactions-header">
+                <h2>💬 Community Forum</h2>
+                <div class="stats-badge">
+                    <span>{{ forumPosts.length }} posts</span>
+                </div>
             </div>
-            <div class="forum-posts">
-                <div *ngFor="let post of forumPosts; let i = index" class="post-card">
-                    <div class="post-header">
-                        <span class="user">👤 {{ post.user }}</span>
-                        <span class="likes">❤️ {{ post.likes }}</span>
+            
+            <!-- Add Post Card -->
+            <div class="add-transaction-card">
+                <div class="form-header">
+                    <span class="form-icon">📝</span>
+                    <span>Share Your Financial Tip</span>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Title</label>
+                        <input type="text" [(ngModel)]="newPost.title" placeholder="Post title" class="modern-input">
                     </div>
-                    <h4>{{ post.title }}</h4>
-                    <p>{{ post.content }}</p>
-                    <div class="post-actions">
-                        <button class="like-btn" (click)="likePost(i)">👍 Like</button>
-                        <span class="comments">💬 {{ post.comments }} comments</span>
+                    <div class="form-group full-width">
+                        <label>Content</label>
+                        <textarea [(ngModel)]="newPost.content" placeholder="Write your financial tip or question..." class="modern-textarea" rows="3"></textarea>
                     </div>
+                    <div class="form-group">
+                        <button class="add-btn" (click)="addForumPost()">
+                            <span>📤</span> Publish Post
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Forum Posts Cards -->
+            <div class="forum-posts-container">
+                <div *ngFor="let post of forumPosts; let i = index" class="forum-card">
+                    <div class="forum-card-header">
+                        <div class="forum-user">
+                            <div class="user-avatar">{{ post.user.charAt(0) }}</div>
+                            <div class="user-info">
+                                <span class="user-name">{{ post.user }}</span>
+                                <span class="post-date">{{ post.createdAt || 'Just now' }}</span>
+                            </div>
+                        </div>
+                        <div class="post-likes">
+                            ❤️ {{ post.likes }}
+                        </div>
+                    </div>
+                    <div class="forum-card-content">
+                        <h4>{{ post.title }}</h4>
+                        <p>{{ post.content }}</p>
+                    </div>
+                    <div class="forum-card-footer">
+                        <button class="like-btn" (click)="likePost(i)">
+                            👍 Like ({{ post.likes }})
+                        </button>
+                        <button class="comment-btn" (click)="toggleComments(i)">
+                            💬 Comments ({{ post.comments || 0 }})
+                        </button>
+                    </div>
+                    
+                    <!-- Comments Section -->
+                    <div *ngIf="showCommentBox[i]" class="comments-section">
+                        <div class="add-comment">
+                            <input type="text" [(ngModel)]="newComment[i]" placeholder="Write a comment..." class="comment-input">
+                            <button (click)="addComment(post.id, i)">Post</button>
+                        </div>
+                        <div *ngFor="let comment of post.commentsList" class="comment-item">
+                            <strong>{{ comment.user }}</strong>: {{ comment.content }}
+                        </div>
+                    </div>
+                </div>
+                
+                <div *ngIf="forumPosts.length === 0" class="empty-state">
+                    <div class="empty-icon">💬</div>
+                    <p>No posts yet</p>
+                    <span>Be the first to share a financial tip!</span>
                 </div>
             </div>
         </div>
 
-        <!-- Charts Tab -->
+        <!-- ==================== CHARTS TAB ==================== -->
         <div *ngIf="activeTab === 'charts'">
-            <h2>📈 Financial Charts</h2>
-            
-            <div class="chart-card">
-                <h3>Income vs Expenses</h3>
-                <div style="height: 300px;">
-                    <canvas id="incomeExpenseChart" style="width:100%; height:100%;"></canvas>
+            <div class="transactions-header">
+                <h2>📈 Financial Analytics</h2>
+                <div class="stats-badge">
+                    <span>Visual Insights</span>
                 </div>
             </div>
             
-            <div class="chart-card">
-                <h3>Monthly Expenses Trend</h3>
-                <div style="height: 300px;">
-                    <canvas id="expenseChart" style="width:100%; height:100%;"></canvas>
+            <!-- Stats Summary Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Income</h3>
+                    <p class="amount">${{ totalIncome.toLocaleString() }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Expenses</h3>
+                    <p class="amount">${{ totalExpense.toLocaleString() }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Net Savings</h3>
+                    <p class="amount">${{ (totalIncome - totalExpense).toLocaleString() }}</p>
                 </div>
             </div>
             
+            <!-- Income vs Expenses Chart -->
             <div class="chart-card">
-                <h3>Spending by Category</h3>
-                <div style="height: 300px;">
-                    <canvas id="pieChart" style="width:100%; height:100%;"></canvas>
+                <div class="chart-header">
+                    <h3>💰 Income vs Expenses</h3>
+                    <span class="chart-badge">Current Period</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="incomeExpenseChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Monthly Expenses Trend -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>📊 Monthly Spending Trend</h3>
+                    <span class="chart-badge">Last 6 months</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Category Distribution -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>🥧 Spending by Category</h3>
+                    <span class="chart-badge">Expense Breakdown</span>
+                </div>
+                <div class="chart-container pie-chart-container">
+                    <canvas id="pieChart"></canvas>
                 </div>
             </div>
         </div>
 
-        <!-- Profile Tab -->
+        <!-- ==================== PROFILE TAB ==================== -->
         <div *ngIf="activeTab === 'profile'">
-            <h2>👤 Profile Settings</h2>
-            <div class="profile-card">
-                <p><strong>Name:</strong> {{ userName || email.split('@')[0] }}</p>
-                <p><strong>Email:</strong> {{ email }}</p>
-                <p><strong>Monthly Income:</strong> ${{ monthlyIncome.toLocaleString() }}</p>
-                <p><strong>Savings Goal:</strong> ${{ savingsGoal.toLocaleString() }}</p>
-                <button (click)="showEdit = !showEdit">Edit Profile</button>
-                <div *ngIf="showEdit">
-                    <input type="number" [(ngModel)]="editIncome" placeholder="Monthly Income">
-                    <input type="number" [(ngModel)]="editGoal" placeholder="Savings Goal">
-                    <button (click)="updateProfile()">Save</button>
+            <div class="transactions-header">
+                <h2>👤 My Profile</h2>
+                <div class="stats-badge">
+                    <span>Account Settings</span>
+                </div>
+            </div>
+            
+            <!-- Profile Main Card -->
+            <div class="profile-main-card">
+                <div class="profile-avatar">
+                    <div class="avatar-large">{{ userName.charAt(0) || 'U' }}</div>
+                    <div class="avatar-badge">💰</div>
+                </div>
+                
+                <div class="profile-details">
+                    <div class="profile-field">
+                        <label>Name</label>
+                        <p>{{ userName || email.split('@')[0] }}</p>
+                    </div>
+                    <div class="profile-field">
+                        <label>Email</label>
+                        <p>{{ email }}</p>
+                    </div>
+                    <div class="profile-field">
+                        <label>Monthly Income</label>
+                        <p class="highlight">${{ monthlyIncome.toLocaleString() }}</p>
+                    </div>
+                    <div class="profile-field">
+                        <label>Savings Goal</label>
+                        <p class="highlight">${{ savingsGoal.toLocaleString() }}</p>
+                    </div>
+                </div>
+                
+                <button class="edit-profile-main-btn" (click)="showEdit = !showEdit">
+                    ✏️ {{ showEdit ? 'Cancel' : 'Edit Profile' }}
+                </button>
+                
+                <!-- Edit Form -->
+                <div *ngIf="showEdit" class="profile-edit-form">
+                    <div class="edit-row">
+                        <div class="edit-group">
+                            <label>Monthly Income</label>
+                            <input type="number" [(ngModel)]="editIncome" class="modern-input">
+                        </div>
+                        <div class="edit-group">
+                            <label>Savings Goal</label>
+                            <input type="number" [(ngModel)]="editGoal" class="modern-input">
+                        </div>
+                    </div>
+                    <button class="save-profile-btn" (click)="updateProfile()">Save Changes</button>
+                </div>
+            </div>
+            
+            <!-- Stats Summary -->
+            <div class="profile-stats-grid">
+                <div class="profile-stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Member Since</span>
+                        <span class="stat-value">2024</span>
+                    </div>
+                </div>
+                <div class="profile-stat-card">
+                    <div class="stat-icon">💳</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Transactions</span>
+                        <span class="stat-value">{{ transactions.length }}</span>
+                    </div>
+                </div>
+                <div class="profile-stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Savings Progress</span>
+                        <span class="stat-value">{{ savingsGoal > 0 ? ((monthlyIncome / savingsGoal * 100)).toFixed(0) : 0 }}%</span>
+                    </div>
                 </div>
             </div>
         </div>

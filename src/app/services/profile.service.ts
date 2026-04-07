@@ -6,96 +6,55 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ProfileService {
-  private apiUrl = 'http://localhost:8081/api';
+  private apiUrl = 'http://localhost:8082/api';
 
   constructor(private http: HttpClient) { }
 
-  // Profile
   getProfile(): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this.http.get(`${this.apiUrl}/profile`, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
+    return this.http.get(`${this.apiUrl}/profile`);
   }
 
-  updateProfile(monthlyIncome: number, savingsGoal: number): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this.http.put(`${this.apiUrl}/profile`, null, {
-      headers: { Authorization: `Bearer ${token}` },
-      params: { monthlyIncome, savingsGoal }
-    });
+  updateProfile(data: any): Observable<any> {
+    return this.http.put(`${this.apiUrl}/profile`, data);
   }
 
-  // Transactions
   addTransaction(transaction: any): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this.http.post(`${this.apiUrl}/transactions`, transaction, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
+    return this.http.post(`${this.apiUrl}/transactions`, transaction);
   }
 
   getTransactions(): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this.http.get(`${this.apiUrl}/transactions`, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
+    return this.http.get(`${this.apiUrl}/transactions`);
   }
 
   deleteTransaction(id: number): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this.http.delete(`${this.apiUrl}/transactions/${id}`, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
+    return this.http.delete(`${this.apiUrl}/transactions/${id}`);
   }
 
-  // Budgets
   addBudget(budget: any): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this.http.post(`${this.apiUrl}/budgets`, budget, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
+    return this.http.post(`${this.apiUrl}/budgets`, budget);
   }
 
   getBudgets(): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this.http.get(`${this.apiUrl}/budgets`, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
+    return this.http.get(`${this.apiUrl}/budgets`);
   }
 
   deleteBudget(id: number): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this.http.delete(`${this.apiUrl}/budgets/${id}`, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
+    return this.http.delete(`${this.apiUrl}/budgets/${id}`);
   }
 
-  // Savings
   addSavings(savings: any): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this.http.post(`${this.apiUrl}/savings`, savings, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
+    return this.http.post(`${this.apiUrl}/savings`, savings);
   }
 
   getSavings(): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this.http.get(`${this.apiUrl}/savings`, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
+    return this.http.get(`${this.apiUrl}/savings`);
   }
 
   addMoneyToSavings(id: number, amount: number): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this.http.put(`${this.apiUrl}/savings/${id}/add?amount=${amount}`, null, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
+    return this.http.put(`${this.apiUrl}/savings/${id}/add?amount=${amount}`, null);
   }
 
   deleteSavings(id: number): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this.http.delete(`${this.apiUrl}/savings/${id}`, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
+    return this.http.delete(`${this.apiUrl}/savings/${id}`);
   }
 }
