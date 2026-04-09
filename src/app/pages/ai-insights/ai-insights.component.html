@@ -1,0 +1,13 @@
+<div class="ai-container">
+    <h2>🤖 AI Financial Insights</h2>
+    
+    <div class="card">
+        <h3>📈 Spending Prediction</h3>
+        <div *ngIf="!loading">
+            <p>Average monthly expense: <strong>${{ predictions.averageMonthlyExpense }}</strong></p>
+            <p>Predicted next month expense: <strong>${{ predictions.predictedNextMonthExpense }}</strong></p>
+            <p>Based on {{ predictions.monthsAnalyzed }} months of data</p>
+        </div>
+        <div *ngIf="loading">Loading predictions...</div>
+    </div>
+</div>

@@ -1,0 +1,147 @@
+.backup-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.backup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+    .backup-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.backup-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.backup-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.backup-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.backup-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.backup-card p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.backup-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.backup-btn.export {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.backup-btn.import {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    color: white;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.backup-btn.google {
+    background: linear-gradient(135deg, #4285f4, #3367d6);
+    color: white;
+}
+
+.backup-btn.dropbox {
+    background: linear-gradient(135deg, #0061ff, #0050cc);
+    color: white;
+}
+
+.backup-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.backup-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.alert {
+    padding: 12px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.backup-note {
+    margin-top: 30px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .backup-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.transactions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.transactions-header h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #1a1a2e;
+}
+
+.stats-badge {
+    background: #e8ecf1;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #555;
+}

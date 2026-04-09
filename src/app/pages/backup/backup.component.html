@@ -1,0 +1,59 @@
+<div class="backup-container">
+   <div class="transactions-header">
+    <h2>💾 Backup & Restore</h2>
+    <div class="stats-badge">
+        <span>Data Security</span>
+    </div>
+</div>
+
+    <div *ngIf="message" class="alert" [class.alert-success]="messageType === 'success'" [class.alert-error]="messageType === 'error'">
+        {{ message }}
+    </div>
+
+    <div class="backup-grid">
+        <!-- Export Card -->
+        <div class="backup-card">
+            <div class="backup-icon">📥</div>
+            <h3>Export Backup</h3>
+            <p>Download all your data as JSON file</p>
+            <button class="backup-btn export" (click)="exportBackup()" [disabled]="loading">
+                {{ loading ? 'Processing...' : 'Download Backup' }}
+            </button>
+        </div>
+
+        <!-- Import Card -->
+        <div class="backup-card">
+            <div class="backup-icon">📤</div>
+            <h3>Import Backup</h3>
+            <p>Restore data from backup file</p>
+            <label class="backup-btn import">
+                {{ loading ? 'Processing...' : 'Choose File' }}
+                <input type="file" (change)="importBackup($event)" accept=".json" hidden>
+            </label>
+        </div>
+
+        <!-- Google Drive Card -->
+        <div class="backup-card">
+            <div class="backup-icon">☁️</div>
+            <h3>Google Drive</h3>
+            <p>Backup to Google Drive cloud</p>
+            <button class="backup-btn google" (click)="backupToGoogleDrive()" [disabled]="loading">
+                {{ loading ? 'Processing...' : 'Backup to Google Drive' }}
+            </button>
+        </div>
+
+        <!-- Dropbox Card -->
+        <div class="backup-card">
+            <div class="backup-icon">📁</div>
+            <h3>Dropbox</h3>
+            <p>Backup to Dropbox cloud</p>
+            <button class="backup-btn dropbox" (click)="backupToDropbox()" [disabled]="loading">
+                {{ loading ? 'Processing...' : 'Backup to Dropbox' }}
+            </button>
+        </div>
+    </div>
+
+    <div class="backup-note">
+        <p>📌 <strong>Note:</strong> Google Drive and Dropbox backup requires OAuth setup. Currently in demo mode.</p>
+    </div>
+</div>

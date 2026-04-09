@@ -21,3 +21,134 @@ body {
 .dashboard-page {
     background: #f0f2f5;
 }
+/* Dark Theme */
+.dark-theme {
+    background-color: #121212;
+}
+
+.dark-theme .sidebar {
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+.dark-theme .main-content {
+    background: rgba(18, 18, 18, 0.95);
+}
+
+.dark-theme .stat-card,
+.dark-theme .add-transaction-card,
+.dark-theme .transaction-card,
+.dark-theme .budget-card,
+.dark-theme .savings-card,
+.dark-theme .forum-card,
+.dark-theme .chart-card,
+.dark-theme .profile-main-card,
+.dark-theme .feature-card,
+.dark-theme .ai-card {
+    background: #1e1e1e;
+    color: #e0e0e0;
+}
+
+.dark-theme .stat-card h3,
+.dark-theme .feature-card h3,
+.dark-theme .chart-card h3 {
+    color: #aaa;
+}
+
+.dark-theme .stat-card .amount,
+.dark-theme .card-category,
+.dark-theme .budget-limit,
+.dark-theme .savings-target {
+    color: #fff;
+}
+
+.dark-theme .card-description,
+.dark-theme .budget-spent,
+.dark-theme .savings-current,
+.dark-theme .transaction-date {
+    color: #aaa;
+}
+
+.dark-theme .income-card {
+    background: linear-gradient(135deg, #1a2a1a 0%, #0d1f0d 100%);
+}
+
+.dark-theme .expense-card {
+    background: linear-gradient(135deg, #2a1a1a 0%, #1f0d0d 100%);
+}
+
+.dark-theme .filter-bar input,
+.dark-theme .filter-bar select,
+.dark-theme .modern-input,
+.dark-theme .search-input {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #fff;
+}
+
+.dark-theme .filter-bar input::placeholder {
+    color: #888;
+}
+
+.dark-theme .add-btn,
+.dark-theme .chat-send-btn {
+    background: linear-gradient(135deg, #4455cc, #5533aa);
+}
+
+.dark-theme .logout-btn:hover {
+    background: #ff4757;
+}
+
+.dark-theme .nav-item:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.dark-theme .transactions-header h2,
+.dark-theme .main-content h1,
+.dark-theme .main-content h2 {
+    color: #fff;
+}
+
+.dark-theme .stats-badge {
+    background: #2a2a2a;
+    color: #aaa;
+}
+
+.dark-theme .empty-state {
+    background: #1e1e1e;
+}
+
+.dark-theme .empty-state p {
+    color: #ccc;
+}
+
+.dark-theme .progress-bar,
+.dark-theme .progress-bar-budget,
+.dark-theme .progress-bar-savings {
+    background: #333;
+}
+
+.dark-theme .chat-messages {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+}
+
+.dark-theme .message-bubble.bot {
+    background: #2a2a2a;
+    color: #eee;
+}
+
+.dark-theme .chat-input {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #fff;
+}
+
+.dark-theme .suggestion-chip {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #ddd;
+}
+
+.dark-theme .suggestion-chip:hover {
+    background: #4455cc;
+    color: white;
+}

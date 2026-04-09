@@ -57,6 +57,16 @@ export class DashboardComponent implements OnInit {
   budgetsOnTrack = 0;
   exceededBudgets: any[] = [];
   
+  // AI Features
+  aiPredictions: any = {};
+  aiLoading = false;
+  healthScore: any = {};
+  recommendations: any[] = [];
+  recommendationsLoading = false;
+
+goalTimelines: any[] = [];
+goalTimelinesLoading = false;
+
   // Chart instances
   incomeExpenseChart: any;
   expenseChart: any;
@@ -73,6 +83,10 @@ export class DashboardComponent implements OnInit {
     this.loadBudgets();
     this.loadSavings();
     this.loadForumPosts();
+    this.loadAIPredictions();
+    this.loadHealthScore();
+    this.loadRecommendations();
+    this.loadGoalTimelines();
   }
 
   ngAfterViewInit() {
@@ -217,7 +231,6 @@ export class DashboardComponent implements OnInit {
   }
 
   loadForumPosts() {
-    // Sample forum posts
     this.forumPosts = [
       { 
         id: 1, 
@@ -391,7 +404,7 @@ export class DashboardComponent implements OnInit {
         },
         error: (err) => alert('Error adding savings goal')
     });
-}
+  }
 
   deleteSavings(index: number) {
     if (confirm('Delete this savings goal?')) {
@@ -592,6 +605,55 @@ export class DashboardComponent implements OnInit {
         this.loadPieChart();
       }, 200);
     }
+  }
+loadGoalTimelines() {
+  this.goalTimelinesLoading = true;
+  this.profileService.getGoalTimeline().subscribe({
+    next: (res) => {
+      this.goalTimelines = res;
+      this.goalTimelinesLoading = false;
+    },
+    error: (err) => {
+      console.error(err);
+      this.goalTimelinesLoading = false;
+    }
+  });
+}
+  loadAIPredictions() {
+    this.aiLoading = true;
+    this.profileService.getAIPredictions().subscribe({
+      next: (res) => {
+        this.aiPredictions = res;
+        this.aiLoading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        this.aiLoading = false;
+      }
+    });
+  }
+
+  loadHealthScore() {
+    this.profileService.getHealthScore().subscribe({
+      next: (res) => {
+        this.healthScore = res;
+      },
+      error: (err) => console.error(err)
+    });
+  }
+
+  loadRecommendations() {
+    this.recommendationsLoading = true;
+    this.profileService.getRecommendations().subscribe({
+      next: (res) => {
+        this.recommendations = res;
+        this.recommendationsLoading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        this.recommendationsLoading = false;
+      }
+    });
   }
 
   logout() {

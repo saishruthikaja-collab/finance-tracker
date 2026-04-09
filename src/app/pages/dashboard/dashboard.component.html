@@ -23,6 +23,18 @@
             <button class="nav-item" (click)="onTabChange('charts')">
                 📈 Charts
             </button>
+            <button class="nav-item" [class.active]="activeTab === 'ai'" (click)="activeTab = 'ai'">
+                🤖 AI Insights
+            </button>
+            <button class="nav-item" [class.active]="activeTab === 'backup'" (click)="activeTab = 'backup'">
+    💾 Backup
+</button>
+<button class="nav-item" [class.active]="activeTab === 'chatbot'" (click)="activeTab = 'chatbot'">
+    💬 AI Chatbot
+</button>
+<button class="nav-item" [class.active]="activeTab === 'calendar'" (click)="activeTab = 'calendar'">
+    📅 Calendar
+</button>
             <button class="nav-item" [class.active]="activeTab === 'profile'" (click)="activeTab = 'profile'">
                 👤 Profile
             </button>
@@ -42,7 +54,6 @@
                 </div>
             </div>
             
-            <!-- Stats Grid -->
             <div class="stats-grid">
                 <div class="stat-card">
                     <h3>Total Income</h3>
@@ -58,9 +69,7 @@
                 </div>
             </div>
             
-            <!-- Dashboard Features -->
             <div class="dashboard-features">
-                <!-- Recent Transactions -->
                 <div class="feature-card">
                     <h3>📋 Recent Transactions</h3>
                     <div class="recent-list">
@@ -77,7 +86,6 @@
                     </div>
                 </div>
 
-                <!-- Top Spending Category -->
                 <div class="feature-card">
                     <h3>🔥 Top Spending Category</h3>
                     <div class="top-category">
@@ -90,7 +98,6 @@
                     <p class="category-info">{{ topCategory.percentage.toFixed(1) }}% of total expenses</p>
                 </div>
 
-                <!-- Budget Status -->
                 <div class="feature-card">
                     <h3>📊 Budget Status</h3>
                     <div class="budget-stats">
@@ -121,7 +128,6 @@
                 </div>
             </div>
             
-            <!-- Filter Bar -->
             <div class="filter-bar">
                 <input type="text" [(ngModel)]="searchText" placeholder="🔍 Search by category or description..." class="search-input">
                 <select [(ngModel)]="filterType" class="filter-select">
@@ -132,7 +138,6 @@
                 <button (click)="clearFilters()" class="clear-btn">Clear</button>
             </div>
             
-            <!-- Add Transaction Card -->
             <div class="add-transaction-card">
                 <div class="form-header">
                     <span class="form-icon">➕</span>
@@ -172,7 +177,6 @@
                 </div>
             </div>
             
-            <!-- Transaction Cards -->
             <div class="transactions-container">
                 <div *ngFor="let t of filteredTransactions; let i = index" class="transaction-card" [class.income-card]="t.type === 'income'" [class.expense-card]="t.type === 'expense'">
                     <div class="card-gradient"></div>
@@ -219,7 +223,6 @@
                 </div>
             </div>
             
-            <!-- Add Budget Card -->
             <div class="add-transaction-card">
                 <div class="form-header">
                     <span class="form-icon">➕</span>
@@ -244,15 +247,12 @@
                 </div>
             </div>
             
-            <!-- Budget Cards -->
             <div class="transactions-container">
                 <div *ngFor="let b of budgets; let i = index" class="budget-card" [class.warning-card]="(b.spent || 0) > b.amount * 0.8" [class.danger-card]="(b.spent || 0) > b.amount">
                     <div class="card-gradient"></div>
                     <div class="card-content">
                         <div class="card-left">
-                            <div class="icon-circle budget-icon">
-                                📊
-                            </div>
+                            <div class="icon-circle budget-icon">📊</div>
                             <div class="card-info">
                                 <div class="card-category">{{ b.category }}</div>
                                 <div class="card-description">Monthly budget limit</div>
@@ -297,46 +297,42 @@
                 </div>
             </div>
             
-            <!-- Add Savings Card -->
-            <!-- Add Savings Card -->
-<div class="add-transaction-card">
-    <div class="form-header">
-        <span class="form-icon">➕</span>
-        <span>Create New Savings Goal</span>
-    </div>
-    <div class="form-grid">
-        <div class="form-group">
-            <label>Goal Name</label>
-            <input type="text" [(ngModel)]="newSavings.name" placeholder="e.g., Vacation Fund" class="modern-input">
-        </div>
-        <div class="form-group">
-            <label>Target Amount ($)</label>
-            <input type="number" [(ngModel)]="newSavings.targetAmount" placeholder="0" class="modern-input">
-        </div>
-        <div class="form-group">
-            <label>Current Amount ($)</label>
-            <input type="number" [(ngModel)]="newSavings.currentAmount" placeholder="0" class="modern-input">
-        </div>
-        <div class="form-group">
-            <label>Target Date</label>
-            <input type="date" [(ngModel)]="newSavings.targetDate" class="modern-input">
-        </div>
-        <div class="form-group">
-            <button class="add-btn" (click)="addSavings()">
-                <span>+</span> Create Goal
-            </button>
-        </div>
-    </div>
-</div>
-            <!-- Savings Cards -->
+            <div class="add-transaction-card">
+                <div class="form-header">
+                    <span class="form-icon">➕</span>
+                    <span>Create New Savings Goal</span>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Goal Name</label>
+                        <input type="text" [(ngModel)]="newSavings.name" placeholder="e.g., Vacation Fund" class="modern-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Amount ($)</label>
+                        <input type="number" [(ngModel)]="newSavings.targetAmount" placeholder="0" class="modern-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Current Amount ($)</label>
+                        <input type="number" [(ngModel)]="newSavings.currentAmount" placeholder="0" class="modern-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Date</label>
+                        <input type="date" [(ngModel)]="newSavings.targetDate" class="modern-input">
+                    </div>
+                    <div class="form-group">
+                        <button class="add-btn" (click)="addSavings()">
+                            <span>+</span> Create Goal
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
             <div class="transactions-container">
                 <div *ngFor="let s of savings; let i = index" class="savings-card">
                     <div class="card-gradient"></div>
                     <div class="card-content">
                         <div class="card-left">
-                            <div class="icon-circle savings-icon">
-                                🎯
-                            </div>
+                            <div class="icon-circle savings-icon">🎯</div>
                             <div class="card-info">
                                 <div class="card-category">{{ s.name }}</div>
                                 <div class="card-description">Target date: {{ s.targetDate | date:'MMM dd, yyyy' }}</div>
@@ -382,7 +378,6 @@
                 </div>
             </div>
             
-            <!-- Add Post Card -->
             <div class="add-transaction-card">
                 <div class="form-header">
                     <span class="form-icon">📝</span>
@@ -405,7 +400,6 @@
                 </div>
             </div>
             
-            <!-- Forum Posts Cards -->
             <div class="forum-posts-container">
                 <div *ngFor="let post of forumPosts; let i = index" class="forum-card">
                     <div class="forum-card-header">
@@ -416,24 +410,17 @@
                                 <span class="post-date">{{ post.createdAt || 'Just now' }}</span>
                             </div>
                         </div>
-                        <div class="post-likes">
-                            ❤️ {{ post.likes }}
-                        </div>
+                        <div class="post-links">❤️ {{ post.likes }}</div>
                     </div>
                     <div class="forum-card-content">
                         <h4>{{ post.title }}</h4>
                         <p>{{ post.content }}</p>
                     </div>
                     <div class="forum-card-footer">
-                        <button class="like-btn" (click)="likePost(i)">
-                            👍 Like ({{ post.likes }})
-                        </button>
-                        <button class="comment-btn" (click)="toggleComments(i)">
-                            💬 Comments ({{ post.comments || 0 }})
-                        </button>
+                        <button class="like-btn" (click)="likePost(i)">👍 Like ({{ post.likes }})</button>
+                        <button class="comment-btn" (click)="toggleComments(i)">💬 Comments ({{ post.comments || 0 }})</button>
                     </div>
                     
-                    <!-- Comments Section -->
                     <div *ngIf="showCommentBox[i]" class="comments-section">
                         <div class="add-comment">
                             <input type="text" [(ngModel)]="newComment[i]" placeholder="Write a comment..." class="comment-input">
@@ -462,7 +449,6 @@
                 </div>
             </div>
             
-            <!-- Stats Summary Cards -->
             <div class="stats-grid">
                 <div class="stat-card">
                     <h3>Total Income</h3>
@@ -478,7 +464,6 @@
                 </div>
             </div>
             
-            <!-- Income vs Expenses Chart -->
             <div class="chart-card">
                 <div class="chart-header">
                     <h3>💰 Income vs Expenses</h3>
@@ -489,7 +474,6 @@
                 </div>
             </div>
             
-            <!-- Monthly Expenses Trend -->
             <div class="chart-card">
                 <div class="chart-header">
                     <h3>📊 Monthly Spending Trend</h3>
@@ -500,7 +484,6 @@
                 </div>
             </div>
             
-            <!-- Category Distribution -->
             <div class="chart-card">
                 <div class="chart-header">
                     <h3>🥧 Spending by Category</h3>
@@ -512,6 +495,129 @@
             </div>
         </div>
 
+        <!-- ==================== AI INSIGHTS TAB ==================== -->
+        <div *ngIf="activeTab === 'ai'">
+            <div class="transactions-header">
+                <h2>🤖 AI Financial Insights</h2>
+                <div class="stats-badge">
+                    <span>Powered by AI</span>
+                </div>
+            </div>
+            
+            <div class="ai-grid">
+                <!-- Spending Prediction Card -->
+                <div class="ai-card premium">
+                    <div class="ai-card-icon">📊</div>
+                    <h3>Spending Prediction</h3>
+                    <div class="ai-prediction-value" *ngIf="!aiLoading">
+                        <span class="prediction-label">Next Month</span>
+                        <span class="prediction-amount">${{ aiPredictions.predictedNextMonthExpense }}</span>
+                    </div>
+                    <div class="ai-stats">
+                        <div class="ai-stat">
+                            <span class="stat-label">Average Monthly</span>
+                            <span class="stat-value">${{ aiPredictions.averageMonthlyExpense }}</span>
+                        </div>
+                        <div class="ai-stat">
+                            <span class="stat-label">Months Analyzed</span>
+                            <span class="stat-value">{{ aiPredictions.monthsAnalyzed }}</span>
+                        </div>
+                    </div>
+                    <div class="ai-trend" *ngIf="aiPredictions.trend === 'up'">
+                        📈 Trending up next month
+                    </div>
+                    <div class="ai-trend down" *ngIf="aiPredictions.trend === 'down'">
+                        📉 Trending down
+                    </div>
+                    <div class="ai-loading" *ngIf="aiLoading">Analyzing...</div>
+                </div>
+
+                <!-- Financial Health Score Card -->
+                <div class="ai-card health">
+                    <div class="ai-card-icon">💪</div>
+                    <h3>Financial Health Score</h3>
+                    <div class="health-score-circle">
+                        <svg width="120" height="120" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#e0e0e0" stroke-width="8"/>
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#48bb78" stroke-width="8" 
+                                stroke-dasharray="314" stroke-dashoffset="314" 
+                                [attr.stroke-dashoffset]="314 - (314 * (healthScore.score / 100))"/>
+                            <text x="60" y="65" text-anchor="middle" fill="#333" font-size="20" font-weight="bold">{{ healthScore.score || 0 }}</text>
+                            <text x="60" y="80" text-anchor="middle" fill="#999" font-size="10">Score</text>
+                        </svg>
+                    </div>
+                    <div class="health-status" [class.excellent]="healthScore.score >= 80" 
+                                               [class.good]="healthScore.score >= 60 && healthScore.score < 80"
+                                               [class.needs-work]="healthScore.score < 60">
+                        {{ healthScore.status || 'Analyzing...' }}
+                    </div>
+                    <div class="health-detail">
+                        <span>Savings Rate: {{ healthScore.savingsRate || 0 }}%</span>
+                    </div>
+                </div>
+
+                <!-- Smart Recommendations Card -->
+                <div class="ai-card recommendations">
+                    <div class="ai-card-icon">💡</div>
+                    <h3>Smart Recommendations</h3>
+                    <div class="recommendations-list">
+                        <div class="rec-item" *ngFor="let rec of recommendations">
+                            <div class="rec-icon">{{ rec.icon || '💰' }}</div>
+                            <div class="rec-content">
+                                <h4>{{ rec.title }}</h4>
+                                <p>{{ rec.description }}</p>
+                                <span class="rec-savings">{{ rec.savings }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ai-loading" *ngIf="recommendationsLoading">Generating tips...</div>
+                </div>
+
+                <!-- Savings Goal Timeline Card -->
+                <div class="ai-card timeline">
+                    <div class ="card-top-line"></div>
+                    <div class="ai-card-icon">⏰</div>
+                    <h3>Savings Goal Timeline</h3>
+                    
+                    <div *ngIf="!goalTimelinesLoading && goalTimelines.length === 0" class="no-data">
+                        No savings goals yet. Add savings goals in Savings tab.
+                    </div>
+                    
+                    <div *ngIf="goalTimelinesLoading">Calculating your timeline...</div>
+                    
+                    <div *ngFor="let goal of goalTimelines" class="goal-timeline-item">
+                        <div class="goal-header">
+                            <span class="goal-name">{{ goal.name }}</span>
+                            <span class="goal-progress">{{ goal.progress.toFixed(0) }}%</span>
+                        </div>
+                        <div class="timeline-bar">
+                            <div class="timeline-fill" [style.width.%]="goal.progress"></div>
+                        </div>
+                        <div class="goal-details">
+                            <div class="goal-detail">
+                                <span>Target: ${{ goal.targetAmount }}</span>
+                                <span>Saved: ${{ goal.currentAmount }}</span>
+                                <span>Remaining: ${{ goal.remaining }}</span>
+                            </div>
+                            <div class="goal-estimate">
+                                ⏰ Estimated completion: <strong>{{ goal.estimatedDate }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+<!-- Backup Tab -->
+<div *ngIf="activeTab === 'backup'">
+    <app-backup></app-backup>
+</div>
+<div *ngIf="activeTab === 'chatbot'">
+    <app-chatbot></app-chatbot>
+</div>
+<div *ngIf="activeTab === 'calendar'">
+    <app-financial-calendar></app-financial-calendar>
+</div>
+
         <!-- ==================== PROFILE TAB ==================== -->
         <div *ngIf="activeTab === 'profile'">
             <div class="transactions-header">
@@ -521,7 +627,6 @@
                 </div>
             </div>
             
-            <!-- Profile Main Card -->
             <div class="profile-main-card">
                 <div class="profile-avatar">
                     <div class="avatar-large">{{ userName.charAt(0) || 'U' }}</div>
@@ -551,7 +656,6 @@
                     ✏️ {{ showEdit ? 'Cancel' : 'Edit Profile' }}
                 </button>
                 
-                <!-- Edit Form -->
                 <div *ngIf="showEdit" class="profile-edit-form">
                     <div class="edit-row">
                         <div class="edit-group">
@@ -567,7 +671,6 @@
                 </div>
             </div>
             
-            <!-- Stats Summary -->
             <div class="profile-stats-grid">
                 <div class="profile-stat-card">
                     <div class="stat-icon">📊</div>

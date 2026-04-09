@@ -1,0 +1,91 @@
+<div class="calendar-container">
+    <div class="transactions-header">
+        <h2>📅 Financial Calendar</h2>
+    </div>
+
+    <!-- Month Navigation - Premium Design -->
+    <div class="calendar-nav">
+        <button (click)="prevMonth()" class="nav-btn prev">
+            <span class="nav-icon">◀</span> Previous
+        </button>
+        <div class="month-year">
+            <span class="month-name">{{ currentMonthName }}</span>
+            <span class="year-name">{{ currentYear }}</span>
+        </div>
+        <button (click)="nextMonth()" class="nav-btn next">
+            Next <span class="nav-icon">▶</span>
+        </button>
+    </div>
+
+    <!-- Calendar Grid -->
+    <div class="calendar-grid">
+        <div class="calendar-weekday">Sun</div>
+        <div class="calendar-weekday">Mon</div>
+        <div class="calendar-weekday">Tue</div>
+        <div class="calendar-weekday">Wed</div>
+        <div class="calendar-weekday">Thu</div>
+        <div class="calendar-weekday">Fri</div>
+        <div class="calendar-weekday">Sat</div>
+
+        <div *ngFor="let day of calendarDays" class="calendar-day" 
+             [class.has-expense]="day.hasExpense"
+             [class.has-income]="day.hasIncome"
+             [class.today]="day.isToday">
+            
+            <!-- Date -->
+            <div class="day-header">
+                <span class="day-number">{{ day.date }}</span>
+            </div>
+            
+            <!-- Amounts -->
+            <div class="day-amounts">
+                <div *ngIf="day.totalIncome > 0" class="amount income-amount">
+                    +${{ day.totalIncome }}
+                </div>
+                <div *ngIf="day.totalExpense > 0" class="amount expense-amount">
+                    -${{ day.totalExpense }}
+                </div>
+            </div>
+            
+            <!-- Categories -->
+            <div class="day-categories">
+                <div *ngFor="let cat of day.categories" class="category-chip" 
+                     [style.background]="cat.type === 'income' ? '#48bb78' : '#ff4757'">
+                    {{ cat.name }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="calendar-summary">
+        <div class="summary-card income-card">
+            <div class="summary-icon">💰</div>
+            <div class="summary-info">
+                <span class="summary-label">Total Income</span>
+                <span class="summary-value">${{ monthTotalIncome }}</span>
+            </div>
+        </div>
+        <div class="summary-card expense-card">
+            <div class="summary-icon">💸</div>
+            <div class="summary-info">
+                <span class="summary-label">Total Expenses</span>
+                <span class="summary-value">${{ monthTotalExpense }}</span>
+            </div>
+        </div>
+        <div class="summary-card balance-card">
+            <div class="summary-icon">📊</div>
+            <div class="summary-info">
+                <span class="summary-label">Balance</span>
+                <span class="summary-value">${{ monthTotalIncome - monthTotalExpense }}</span>
+            </div>
+        </div>
+        <div class="summary-card days-card">
+            <div class="summary-icon">📅</div>
+            <div class="summary-info">
+                <span class="summary-label">Days with Spending</span>
+                <span class="summary-value">{{ daysWithSpending }}</span>
+            </div>
+        </div>
+    </div>
+</div>

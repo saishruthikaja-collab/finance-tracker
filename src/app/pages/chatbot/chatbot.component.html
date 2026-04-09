@@ -1,0 +1,36 @@
+<div class="chatbot-container">
+    <div class="chat-messages" #chatMessagesContainer>
+        <div *ngIf="chatMessages && chatMessages.length > 0"></div>
+        <div *ngFor="let msg of chatMessages ? chatMessages : []" class="chat-message" [class.user]="msg.isUser" [class.bot]="!msg.isUser">
+            <div class="message-avatar">{{ msg.isUser ? '👤' : '🤖' }}</div>
+            <div class="message-bubble">
+                <p>{{ msg.text }}</p>
+                <span class="message-time">{{ msg.time }}</span>
+            </div>
+        </div>
+        <div *ngIf="chatLoading" class="chat-message bot">
+            <div class="message-avatar">🤖</div>
+            <div class="message-bubble typing">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-input-area">
+        <input type="text" [(ngModel)]="userQuestion" (keyup.enter)="sendMessage()" 
+               placeholder="Ask me anything about finance..." class="chat-input">
+        <button (click)="sendMessage()" class="chat-send-btn">📤 Send</button>
+    </div>
+
+    <div class="chat-suggestions">
+        <span class="suggestion-title">💡 Suggested Questions:</span>
+        <div class="suggestion-chips">
+            <button class="suggestion-chip" (click)="askQuestion('How can I save more money?')">💰 Save money</button>
+            <button class="suggestion-chip" (click)="askQuestion('What is a good budget?')">📊 Budget tips</button>
+            <button class="suggestion-chip" (click)="askQuestion('How to start investing?')">📈 Investing</button>
+            <button class="suggestion-chip" (click)="askQuestion('What is an emergency fund?')">🛡️ Emergency fund</button>
+            <button class="suggestion-chip" (click)="askQuestion('How to reduce debt?')">💳 Debt management</button>
+            <button class="suggestion-chip" (click)="askQuestion('What is credit score?')">📊 Credit score</button>
+        </div>
+    </div>
+</div>
