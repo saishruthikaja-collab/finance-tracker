@@ -40,3 +40,18 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Backend
+backend/target/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+
+# Frontend (already existing)
+node_modules/
+.angular/
+dist/
+
+# IDE
+.vscode/
+*.code-workspace

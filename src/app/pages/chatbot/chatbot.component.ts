@@ -51,36 +51,44 @@ export class ChatbotComponent implements OnInit {
   }
 
   getBotResponse(question: string) {
-    this.profileService.askGemini(question).subscribe({
-      next: (res) => {
-        this.chatMessages.push({
-          text: res.answer,
-          isUser: false,
-          time: this.getCurrentTime()
-        });
-        this.chatLoading = false;
-        this.scrollToBottom();
-      },
-      error: (err) => {
-        console.error('API Error:', err);
-        this.chatMessages.push({
-          text: "Sorry, I'm having trouble connecting. Please try again later.",
-          isUser: false,
-          time: this.getCurrentTime()
-        });
-        this.chatLoading = false;
-        this.scrollToBottom();
-      }
+    // Use rule-based answers only (no API call)
+    let answer = this.getSimpleAnswer(question);
+    
+    this.chatMessages.push({
+        text: answer,
+        isUser: false,
+        time: this.getCurrentTime()
     });
-  }
+    this.chatLoading = false;
+    this.scrollToBottom();
+}
+
+// Remove the API call completely
 
   getSimpleAnswer(question: string): string {
     const q = question.toLowerCase();
-    if (q.includes('save money')) return "Track expenses, cut subscriptions, cook at home!";
-    if (q.includes('budget')) return "Use 50/30/20 rule: 50% needs, 30% wants, 20% savings!";
-    if (q.includes('invest')) return "Start with low-cost index funds for beginners!";
-    return "I can help with saving, budgeting, and investing. What would you like to know?";
-  }
+    
+    if (q.includes('save money') || q.includes('saving') || q.includes('save')) {
+        return "Here are 3 tips to save money: 1) Track your expenses, 2) Cut unnecessary subscriptions, 3) Cook at home instead of eating out.";
+    }
+    if (q.includes('budget') || q.includes('budgeting')) {
+        return "A good budget follows the 50/30/20 rule: 50% for needs, 30% for wants, 20% for savings. You can set budgets in our Budget tab!";
+    }
+    if (q.includes('invest') || q.includes('investing') || q.includes('stock')) {
+        return "For beginners, start with low-cost index funds or mutual funds. Always do research and consider consulting a financial advisor.";
+    }
+    if (q.includes('emergency fund') || q.includes('emergency')) {
+        return "An emergency fund should cover 3-6 months of expenses. Keep it in a separate savings account for unexpected situations.";
+    }
+    if (q.includes('debt') || q.includes('loan') || q.includes('credit card')) {
+        return "Use the avalanche method: pay off highest interest debts first, or the snowball method: pay off smallest debts first for motivation.";
+    }
+    if (q.includes('credit score') || q.includes('credit')) {
+        return "Pay your bills on time, keep credit utilization below 30%, and don't apply for too many cards at once.";
+    }
+    
+    return "I can help with saving money, budgeting, investing, emergency funds, debt management, and credit scores. What would you like to know?";
+}
 
   askQuestion(question: string) {
     this.userQuestion = question;
